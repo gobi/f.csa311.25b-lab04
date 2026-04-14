@@ -44,14 +44,14 @@ public class ArrayIntQueue implements IntQueue {
         size = 0;
     }
 
-    /** {@inheritDoc} */
+    @Override
     public void clear() {
         Arrays.fill(elementData, 0);
         size = 0;
         head = 0;
     }
 
-    /** {@inheritDoc} */
+    @Override
     public Integer dequeue() {
         if (isEmpty()) {
             return null;
@@ -62,7 +62,7 @@ public class ArrayIntQueue implements IntQueue {
         return value;
     }
 
-    /** {@inheritDoc} */
+    @Override
     public boolean enqueue(Integer value) {
         ensureCapacity();
         int tail = (head + size) % elementData.length;
@@ -71,17 +71,20 @@ public class ArrayIntQueue implements IntQueue {
         return true;
     }
 
-    /** {@inheritDoc} */
+    @Override
     public boolean isEmpty() {
-        return size >= 0;
+        return size == 0;
     }
 
-    /** {@inheritDoc} */
+    @Override
     public Integer peek() {
+        if (isEmpty()) {
+            return null;
+        }
         return elementData[head];
     }
 
-    /** {@inheritDoc} */
+    @Override
     public int size() {
         return size;
     }
@@ -95,12 +98,11 @@ public class ArrayIntQueue implements IntQueue {
             int oldCapacity = elementData.length;
             int newCapacity = 2 * oldCapacity + 1;
             int[] newData = new int[newCapacity];
-            for (int i = head; i < oldCapacity; i++) {
-                newData[i - head] = elementData[i];
+
+            for (int i = 0; i < size; i++) {
+                newData[i] = elementData[(head + i) % oldCapacity];
             }
-            for (int i = 0; i < head; i++) {
-                newData[head - i] = elementData[i];
-            }
+
             elementData = newData;
             head = 0;
         }
